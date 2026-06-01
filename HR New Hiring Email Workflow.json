@@ -1,0 +1,419 @@
+{
+  "name": "HR New Hiring Email Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hr-onboarding",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d19338b9-3d70-4b1b-99dd-0175ffcf241e",
+      "name": "Webhook - New Employee Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        128
+      ],
+      "webhookId": "hr-webhook-001"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-hr-001",
+              "leftValue": "={{ $json.body.body.eventType }}",
+              "rightValue": "new_hire",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7c802aac-b586-48eb-8a5b-3c7db918ed6c",
+      "name": "IF - New Hire or Offboard?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1yDFxydBFcZIMtT_EpqQcCrmcO9llRBSwgLJVXQKU7VQ",
+          "mode": "list",
+          "cachedResultName": "Employee New Hire Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yDFxydBFcZIMtT_EpqQcCrmcO9llRBSwgLJVXQKU7VQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 888262754,
+          "mode": "list",
+          "cachedResultName": "Employee New Hire Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yDFxydBFcZIMtT_EpqQcCrmcO9llRBSwgLJVXQKU7VQ/edit#gid=888262754"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "eventType": "={{ $json.body.body.eventType }}",
+            "employeeId": "={{ $json.body.body.employeeId }}",
+            "firstName": "={{ $json.body.body.firstName }}",
+            "lastName": "={{ $json.body.body.lastName }}",
+            "workEmail": "={{ $json.body.body.workEmail }}",
+            "phone": "={{ $json.body.body.phone }}",
+            "department": "={{ $json.body.body.department }}",
+            "jobTitle": "={{ $json.body.body.jobTitle }}",
+            "startDate": "={{ $json.body.body.startDate }}",
+            "lastWorkingDay": "={{ $json.body.body.lastWorkingDay }}",
+            "reportingManager": "={{ $json.body.body.reportingManager }}"
+          },
+          "matchingColumns": [
+            "eventType"
+          ],
+          "schema": [
+            {
+              "id": "eventType",
+              "displayName": "eventType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "employeeId",
+              "displayName": "employeeId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "firstName",
+              "displayName": "firstName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lastName",
+              "displayName": "lastName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workEmail",
+              "displayName": "workEmail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobTitle",
+              "displayName": "jobTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "startDate",
+              "displayName": "startDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lastWorkingDay",
+              "displayName": "lastWorkingDay",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reportingManager",
+              "displayName": "reportingManager",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "e110d7bf-e68d-4725-8e00-df980e8448e0",
+      "name": "Google Sheets - Add to HR Registry",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        16,
+        96
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "da56YHMcOTVr7EaK",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.workEmail }}",
+        "subject": "=Welcome to the Team, {{ $json.firstName }}!",
+        "message": "=<h1>Welcome aboard, {{ $json.firstName }}! :tada:</h1><p>We're excited to have you join us as <b>{{ $json.jobTitle }}</b> in the <b>{{ $json.department }}</b> department.</p><h3>Your First Day Checklist:</h3><ul><li>:white_check_mark: Work email: {{ $json.workEmail }}</li><li>:white_check_mark; Report to: {{ $json.reportingManager }}</li><li>:white_check_mark: Start date: <{{ $json.startDate }}/li><li>:clock9: Office hours: 9:00 AM - 6:00 PM</li></ul><p>Your manager will reach out shortly with more details. If you have questions, contact HR at hr@company.com</p><br><p>Warm regards,<br>HR Team</p>",
+        "options": {}
+      },
+      "id": "7f89bd95-4b5d-43b7-8ebb-7f7f99ba24f1",
+      "name": "Gmail - Welcome Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "61116e35-3116-4dc7-9073-eb0c841b030b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GY0IP0iFTcK17LvZ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0B43UL97L1",
+          "mode": "list",
+          "cachedResultName": "managementteam"
+        },
+        "text": "=:wave: Please welcome * {{ $json.firstName }} {{ $json.lastName }}* who is joining us as *{{ $json.jobTitle }}* in the *{{ $json.department }}* team starting {{ $json.startDate }}! :tada:",
+        "otherOptions": {}
+      },
+      "id": "ae3ab6ef-b468-4267-8032-9f1038a4a69b",
+      "name": "Slack - Announce New Hire",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        192
+      ],
+      "webhookId": "3e450fdf-8d28-4293-93b7-1c3d87a66e40",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "4v0pMTBgumPS4wv3",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate offboarding checklist\nconst employee = $input.first().json.body;\nreturn [{\n  json: {\n    employeeId: employee.employeeId,\n    name: `${employee.firstName} ${employee.lastName}`,\n    email: employee.workEmail,\n    department: employee.department,\n    lastDay: employee.lastWorkingDay,\n    checklistItems: [\n      { task: 'Revoke Google Workspace access', team: 'IT', status: 'pending' },\n      { task: 'Recover company devices', team: 'IT', status: 'pending' },\n      { task: 'Process final payroll', team: 'Finance', status: 'pending' },\n      { task: 'Exit interview scheduled', team: 'HR', status: 'pending' },\n      { task: 'Knowledge transfer document', team: 'Manager', status: 'pending' }\n    ]\n  }\n}];"
+      },
+      "id": "d4e54ce7-fbbd-48a5-a326-91e40bdd1b22",
+      "name": "Code - Build Offboarding Checklist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "hr@company.com",
+        "subject": "=Offboarding Initiated: {{ $json.name }} ({{ $json.lastDay }})",
+        "message": "=<h2>Employee Offboarding Checklist</h2><p><b>Employee:</b> {{ $json.name }}</p><p><b>Department:</b> {{ $json.department }}</p><p><b>Last Working Day:</b> {{ $json.lastDay }}</p><h3>Action Items:</h3><ul>{{ $json.checklistItems.map(item => `<li>[${item.team}] ${item.task}</li>`).join('') }}</ul>",
+        "options": {}
+      },
+      "id": "925fa59f-9c27-4a3b-9467-6ff8fc11abae",
+      "name": "Gmail - Offboarding Tasks",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        368
+      ],
+      "webhookId": "3ef40229-c6a7-43b3-82b1-46e848c9a798",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GY0IP0iFTcK17LvZ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"message\": \"HR workflow triggered successfully\" }",
+        "options": {}
+      },
+      "id": "ef3386b9-844b-496a-a93b-490f9cfd7516",
+      "name": "Respond - Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        192
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook - New Employee Form": {
+      "main": [
+        [
+          {
+            "node": "IF - New Hire or Offboard?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - New Hire or Offboard?": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Add to HR Registry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - Build Offboarding Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Add to HR Registry": {
+      "main": [
+        [
+          {
+            "node": "Slack - Announce New Hire",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gmail - Welcome Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Respond - Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack - Announce New Hire": {
+      "main": [
+        [
+          {
+            "node": "Respond - Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Offboarding Checklist": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Offboarding Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Offboarding Tasks": {
+      "main": [
+        [
+          {
+            "node": "Respond - Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a3c173d-7f98-4ee2-b066-bc0f801fd2d4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30753312db25ec1e9d2982ea935486b5b05117304713334e109ebe3afde34893"
+  },
+  "id": "nODWTvZ9GaZUeZ3e",
+  "tags": []
+}
